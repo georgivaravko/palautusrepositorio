@@ -23,9 +23,12 @@ class Nollaus:
         self._sovelluslogiikka.nollaa()
 
 class Kumoa:
-    def __init__(self, sovelluslogiikka, lue_syote):
+    def __init__(self, sovelluslogiikka, edellinen):
         self._sovelluslogiikka = sovelluslogiikka
-        self._lue_syote = lue_syote
+        self._edellinen = edellinen
+
+    def aseta_edellinen(self, edellinen):
+        self._edellinen = edellinen
 
     def suorita(self):
-        pass
+        self._sovelluslogiikka.aseta_arvo(self._edellinen)

@@ -1,6 +1,6 @@
 from enum import Enum
 from tkinter import ttk, constants, StringVar
-from komennot import Summa, Erotus, Nollaus
+from komennot import Summa, Erotus, Nollaus, Kumoa
 
 
 class Komento(Enum):
@@ -14,12 +14,13 @@ class Kayttoliittyma:
     def __init__(self, sovelluslogiikka, root):
         self._sovelluslogiikka = sovelluslogiikka
         self._root = root
+        self._previous = 0
 
         self._komennot = {
             Komento.SUMMA: Summa(sovelluslogiikka, self._lue_syote),
             Komento.EROTUS: Erotus(sovelluslogiikka, self._lue_syote),
             Komento.NOLLAUS: Nollaus(sovelluslogiikka, self._lue_syote),
-            #Komento.KUMOA: Kumoa(sovelluslogiikka, self._lue_syote) # ei ehkä tarvita täällä...
+            Komento.KUMOA: Kumoa(sovelluslogiikka, self._previous)
         }
 
     def _lue_syote(self):
@@ -68,8 +69,17 @@ class Kayttoliittyma:
     def _suorita_komento(self, komento):
         # haetaan dict:istä oikea komento
         komento_olio = self._komennot[komento]
+        if komento != Komento.KUMOA:
+            self._previous = self._sovelluslogiikka.arvo()
+        else:
+            komento_olio.aseta_edellinen(self._previous)
+
         komento_olio.suorita()
-        self._kumoa_painike["state"] = constants.NORMAL
+
+        if komento != Komento.KUMOA:
+            self._kumoa_painike["state"] = constants.NORMAL
+        else:
+            self._kumoa_painike["state"] = constants.DISABLED
 
         if self._sovelluslogiikka.arvo() == 0:
             self._nollaus_painike["state"] = constants.DISABLED
