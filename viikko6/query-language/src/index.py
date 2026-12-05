@@ -2,6 +2,7 @@ from statistics import Statistics
 from player_reader import PlayerReader
 from matchers import And, HasAtLeast, PlaysIn, All, Not, HasFewerThan, Or
 from querybuilder import QueryBuilder
+from parser import parse
 
 def main():
     url = "https://studies.cs.helsinki.fi/nhlstats/2024-25/players.txt"
@@ -62,7 +63,8 @@ def main():
     .build()
 )
 
-
+    matcher = parse("team = PHI and assists >= 10 and goals < 10 or team = EDM and points >= 50")
+    
     for player in stats.matches(matcher):
         print(player)
 

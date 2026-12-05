@@ -18,3 +18,6 @@ class QueryBuilder:
 
     def one_of(self, *queries):
         return QueryBuilder(lambda: And(self._create_query(), Or(*(query.build() for query in queries))))
+
+    def and_query(self, query):
+        return QueryBuilder(lambda: And(self._create_query(), query.build()))
