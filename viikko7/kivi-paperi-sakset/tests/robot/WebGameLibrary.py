@@ -80,6 +80,21 @@ class WebGameLibrary:
         if text not in page:
             raise AssertionError(f"Sivulta puuttuu teksti: {text}")
 
+    def move_buttons_should_include_icons(self):
+        page = self.open_the_game()
+
+        expected_icons = {
+            "Kivi": "🪨",
+            "Paperi": "📄",
+            "Sakset": "✂️",
+        }
+
+        for button_text, icon in expected_icons.items():
+            if f'aria-label="{button_text}: {icon}"' not in page:
+                raise AssertionError(
+                    f"Painikkeelta {button_text} puuttuu kuvake {icon}"
+                )
+
     def page_should_not_contain(self, text):
         page = self.open_the_game()
         if text in page:

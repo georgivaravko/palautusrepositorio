@@ -29,6 +29,9 @@ class WebPeli:
         return self.tyyppi == "a"
 
     def tee_siirto(self, siirto):
+        if self.tuomari.peli_paattynyt():
+            raise ValueError("Peli on jo päättynyt")
+
         if siirto not in VALID_MOVES:
             raise ValueError("Siirron on oltava k, p tai s")
 
@@ -66,15 +69,22 @@ class WebPeli:
         if self.tuomari._tasapeli(ekan_siirto, tokan_siirto):
             self.viimeisin_tulos = "Tasapeli!"
         elif self.tuomari._eka_voittaa(ekan_siirto, tokan_siirto):
-            self.viimeisin_tulos = "Ensimmäinen pelaaja voitti!"
+            if self.tuomari.peli_paattynyt():
+                self.viimeisin_tulos = "Peli päättyi: ensimmäinen pelaaja voitti!"
+            else:
+                self.viimeisin_tulos = "Ensimmäinen pelaaja voitti!"
         else:
-            self.viimeisin_tulos = "Toinen pelaaja voitti!"
+            if self.tuomari.peli_paattynyt():
+                self.viimeisin_tulos = "Peli päättyi: toinen pelaaja voitti!"
+            else:
+                self.viimeisin_tulos = "Toinen pelaaja voitti!"
 
     def hae_tilanne(self):
         return {
             "tyyppi": self.tyyppi,
             "pvp": self.onko_pvp(),
             "odottaa_toinen_siirto": self.pending_siirto is not None,
+            "peli_paattynyt": self.tuomari.peli_paattynyt(),
             "tulos": self.viimeisin_tulos,
             "ekan_pisteet": self.tuomari.ekan_pisteet,
             "tokan_pisteet": self.tuomari.tokan_pisteet,

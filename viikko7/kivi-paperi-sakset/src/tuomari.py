@@ -17,6 +17,9 @@ class Tuomari:
     def __str__(self):
         return f"Pelitilanne: {self.ekan_pisteet} - {self.tokan_pisteet}\nTasapelit: {self.tasapelit}"
 
+    def peli_paattynyt(self):
+        return self.ekan_pisteet >= 5 or self.tokan_pisteet >= 5
+
     # sisäinen metodi, jolla tarkastetaan tuliko tasapeli
     def _tasapeli(self, eka, toka):
         if eka == toka:

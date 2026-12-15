@@ -37,6 +37,20 @@ class WebPeliTest(unittest.TestCase):
         self.assertEqual(round_count, 1)
         self.assertEqual(len(peli.tekoaly._muisti), 10)
 
+    def test_game_stops_after_first_player_reaches_five_wins(self):
+        peli = WebPeli("a")
+
+        for _ in range(5):
+            self.assertFalse(peli.tee_siirto("k"))
+            self.assertTrue(peli.tee_siirto("s"))
+
+        tila = peli.hae_tilanne()
+        self.assertTrue(tila["peli_paattynyt"])
+        self.assertEqual(tila["ekan_pisteet"], 5)
+
+        with self.assertRaises(ValueError):
+            peli.tee_siirto("k")
+
     def test_invalid_move_is_rejected(self):
         peli = WebPeli("a")
 

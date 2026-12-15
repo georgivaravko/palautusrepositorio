@@ -146,11 +146,22 @@ class KiviPaperiSaksetWebHandler(BaseHTTPRequestHandler):
 
         move_buttons = """
         <form class="move-form" method="post" action="/move">
-            <button class="move-rock" type="submit" name="siirto" value="k">Kivi</button>
-            <button class="move-paper" type="submit" name="siirto" value="p">Paperi</button>
-            <button class="move-scissors" type="submit" name="siirto" value="s">Sakset</button>
+            <button class="move-rock" type="submit" name="siirto" value="k" aria-label="Kivi: 🪨">
+                <span class="move-icon" aria-hidden="true">🪨</span>
+                <span>Kivi</span>
+            </button>
+            <button class="move-paper" type="submit" name="siirto" value="p" aria-label="Paperi: 📄">
+                <span class="move-icon" aria-hidden="true">📄</span>
+                <span>Paperi</span>
+            </button>
+            <button class="move-scissors" type="submit" name="siirto" value="s" aria-label="Sakset: ✂️">
+                <span class="move-icon" aria-hidden="true">✂️</span>
+                <span>Sakset</span>
+            </button>
         </form>
         """
+        if tila["peli_paattynyt"]:
+            move_buttons = ""
 
         history = ""
         if tila["ekan_siirto"] is not None:
