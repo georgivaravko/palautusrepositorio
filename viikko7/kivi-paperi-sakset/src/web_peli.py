@@ -66,9 +66,10 @@ class WebPeli:
         self.viimeisin_tokan_siirto = tokan_siirto
         self.tuomari.kirjaa_siirto(ekan_siirto, tokan_siirto)
 
-        if self.tuomari._tasapeli(ekan_siirto, tokan_siirto):
+        tulos = self.tuomari.erän_tulos(ekan_siirto, tokan_siirto)
+        if tulos == "tasapeli":
             self.viimeisin_tulos = "Tasapeli!"
-        elif self.tuomari._eka_voittaa(ekan_siirto, tokan_siirto):
+        elif tulos == "eka_voitti":
             if self.tuomari.peli_paattynyt():
                 self.viimeisin_tulos = "Peli päättyi: ensimmäinen pelaaja voitti!"
             else:

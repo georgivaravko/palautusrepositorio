@@ -7,6 +7,13 @@ from web_peli import WebPeli
 
 
 class WebPeliTest(unittest.TestCase):
+    def test_round_result_api_classifies_all_outcomes(self):
+        peli = WebPeli("b")
+
+        self.assertEqual(peli.tuomari.erän_tulos("k", "k"), "tasapeli")
+        self.assertEqual(peli.tuomari.erän_tulos("k", "s"), "eka_voitti")
+        self.assertEqual(peli.tuomari.erän_tulos("k", "p"), "toka_voitti")
+
     def test_pvp_pending_move_is_scored_after_second_move(self):
         peli = WebPeli("a")
 
