@@ -18,7 +18,7 @@ class Tuomari:
         return f"Pelitilanne: {self.ekan_pisteet} - {self.tokan_pisteet}\nTasapelit: {self.tasapelit}"
 
     def peli_paattynyt(self):
-        return self.ekan_pisteet >= 5 or self.tokan_pisteet >= 5
+        return (self.ekan_pisteet >= 3 and self.ekan_pisteet >= 2 + self.tokan_pisteet) or (self.tokan_pisteet >= 3 and self.tokan_pisteet >= 2 + self.ekan_pisteet)
 
     # sisäinen metodi, jolla tarkastetaan tuliko tasapeli
     def _tasapeli(self, eka, toka):

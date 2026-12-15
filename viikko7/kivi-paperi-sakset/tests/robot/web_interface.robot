@@ -35,14 +35,27 @@ Player Can Play Against The Improved AI
     Play Move    Paperi
     Page Should Contain    parannettu tekoäly
 
-Player Wins The Match After Five Rounds
+Player Wins The Match With Three Points And A Two Point Lead
     Choose Game    Pelaaja vs. pelaaja
-    FOR    ${round}    IN RANGE    5
-        Play Move    Kivi
-        Play Move    Sakset
-    END
+    Play Move    Kivi
+    Play Move    Sakset
+    Play Move    Kivi
+    Play Move    Paperi
+    Play Move    Kivi
+    Play Move    Sakset
+    Play Move    Kivi
+    Play Move    Paperi
+    Play Move    Kivi
+    Play Move    Sakset
+    Page Should Contain    Ensimmäinen pelaaja voitti!
+    Player One Score Should Be    3
+    Player Two Score Should Be    2
+    Page Should Contain    name="siirto"
+    Play Move    Kivi
+    Play Move    Sakset
     Page Should Contain    Peli päättyi: ensimmäinen pelaaja voitti!
-    Player One Score Should Be    5
+    Player One Score Should Be    4
+    Player Two Score Should Be    2
     Page Should Not Contain    name="siirto"
 
 Player Can Start Over
