@@ -1,0 +1,239 @@
+:root {
+    color-scheme: light;
+    --ink: #17212b;
+    --paper: #f7f3ea;
+    --surface: #fffdf8;
+    --line: #cbc5b7;
+    --rock: #516270;
+    --paper-blue: #247ba0;
+    --scissors: #c25b45;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background:
+        linear-gradient(rgba(23, 33, 43, 0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(23, 33, 43, 0.035) 1px, transparent 1px),
+        var(--paper);
+    background-size: 28px 28px;
+    color: var(--ink);
+    font-family: Georgia, "Times New Roman", serif;
+}
+
+main {
+    width: min(780px, calc(100% - 32px));
+    margin: 0 auto;
+    padding: 48px 0;
+}
+
+.game-header {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 24px;
+    margin-bottom: 24px;
+}
+
+h1 {
+    margin: 0;
+    font-size: clamp(32px, 7vw, 64px);
+    line-height: 0.95;
+    letter-spacing: 0;
+}
+
+.subtitle {
+    max-width: 260px;
+    margin: 0;
+    font-family: "Trebuchet MS", sans-serif;
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.panel {
+    border: 2px solid var(--ink);
+    background: var(--surface);
+}
+
+.scoreboard {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    border-bottom: 2px solid var(--ink);
+}
+
+.score {
+    min-height: 108px;
+    display: grid;
+    align-content: center;
+    padding: 16px;
+    text-align: center;
+}
+
+.score + .score {
+    border-left: 1px solid var(--line);
+}
+
+.score strong {
+    display: block;
+    font-family: "Trebuchet MS", sans-serif;
+    font-size: 38px;
+    line-height: 1;
+}
+
+.score span {
+    margin-top: 8px;
+    font-family: "Trebuchet MS", sans-serif;
+    font-size: 13px;
+}
+
+.game-content {
+    padding: 24px;
+}
+
+.status {
+    min-height: 52px;
+    margin: 0 0 20px;
+    font-size: 21px;
+    line-height: 1.35;
+}
+
+.mode-form,
+.move-form,
+.reset-form {
+    margin: 0;
+}
+
+.mode-form {
+    display: grid;
+    gap: 10px;
+}
+
+.move-form {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+}
+
+button,
+.mode-button {
+    min-height: 58px;
+    border: 2px solid var(--ink);
+    border-radius: 4px;
+    background: var(--surface);
+    color: var(--ink);
+    cursor: pointer;
+    font-family: "Trebuchet MS", sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+}
+
+button:hover,
+.mode-button:hover {
+    filter: brightness(0.96);
+}
+
+button:focus-visible,
+.mode-button:focus-visible {
+    outline: 4px solid #f0c75e;
+    outline-offset: 2px;
+}
+
+.move-form button {
+    display: grid;
+    place-items: center;
+    align-content: center;
+    gap: 4px;
+}
+
+.move-icon {
+    font-size: 34px;
+    line-height: 1;
+}
+
+.move-rock {
+    background: #dde4e7;
+}
+
+.move-paper {
+    background: #d7edf5;
+}
+
+.move-scissors {
+    background: #f3d7ce;
+}
+
+.actions {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.actions button {
+    min-height: 44px;
+    padding: 8px 14px;
+}
+
+.round-history {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 1px solid var(--line);
+    font-family: "Trebuchet MS", sans-serif;
+}
+
+.round-history span {
+    display: block;
+    color: #5d666d;
+    font-size: 12px;
+    text-transform: uppercase;
+}
+
+.round-history strong {
+    display: block;
+    margin-top: 5px;
+    font-size: 18px;
+}
+
+@media (max-width: 560px) {
+    main {
+        width: min(100% - 20px, 780px);
+        padding: 24px 0;
+    }
+
+    .game-header {
+        align-items: start;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .subtitle {
+        max-width: none;
+    }
+
+    .game-content {
+        padding: 16px;
+    }
+
+    .score {
+        min-height: 92px;
+        padding: 10px 6px;
+    }
+
+    .move-form {
+        gap: 7px;
+    }
+
+    .move-form button {
+        min-height: 76px;
+        padding: 8px 4px;
+        font-size: 14px;
+    }
+}
